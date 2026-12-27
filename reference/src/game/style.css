@@ -113,6 +113,59 @@ html, body {
   border-color: rgba(255, 46, 126, 0.78);
 }
 
+.hp-frame.is-hit {
+  animation: hp-jolt 0.14s ease-out;
+  box-shadow: 0 0 22px rgba(255, 190, 90, 0.85);
+}
+
+@keyframes hp-jolt {
+  0% { filter: brightness(1.45); transform: skewX(-18deg) translateY(-3px); }
+  50% { transform: skewX(-18deg) translateY(2px); }
+  100% { filter: brightness(1.0); transform: skewX(-18deg) translateY(0); }
+}
+
+.p2-frame.is-hit {
+  animation: hp-jolt-r 0.14s ease-out;
+}
+
+@keyframes hp-jolt-r {
+  0% { filter: brightness(1.45); transform: skewX(18deg) translateY(-3px); }
+  50% { transform: skewX(18deg) translateY(2px); }
+  100% { filter: brightness(1.0); transform: skewX(18deg) translateY(0); }
+}
+
+/* ====== Floating Arcade Damage / Guard Popups ====== */
+.combat-popups {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.popup-tag {
+  position: absolute;
+  top: 235px;
+  font-size: 30px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.82), 0 0 18px rgba(0, 0, 0, 0.65);
+  animation: popup-rise 0.66s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.popup-p1 { left: 26%; }
+.popup-p2 { right: 26%; }
+.popup-dmg { color: #ffe89e; }
+.popup-heavy { color: #ff8e47; font-size: 36px; }
+.popup-super { color: #7efaff; font-size: 42px; text-shadow: 0 0 22px #00e5ff, 0 4px 0 rgba(0, 0, 0, 0.85); }
+.popup-guard { color: #6ef4ff; font-size: 24px; }
+
+@keyframes popup-rise {
+  0% { opacity: 0; transform: translateY(14px) scale(0.76); }
+  16% { opacity: 1; transform: translateY(-4px) scale(1.12); }
+  100% { opacity: 0; transform: translateY(-44px) scale(0.96); }
+}
+
 .hp-trail, .hp-fill {
   position: absolute;
   top: 0;

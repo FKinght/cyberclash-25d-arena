@@ -1,9 +1,11 @@
-import type { FighterId, MatchSnapshot } from '../sim/types.js'
+import type { CombatEvent, FighterId, MatchSnapshot } from '../sim/types.js'
 
 export class Hud {
   private p1Trail = 100
   private p2Trail = 100
   private lastBanner = ''
+  private p1ShakeTimer = 0
+  private p2ShakeTimer = 0
 
   private readonly el = (id: string) => document.getElementById(id)!
 
@@ -11,6 +13,8 @@ export class Hud {
   private readonly p2Hp = this.el('p2-hp')
   private readonly p1HpTrail = this.el('p1-hp-trail')
   private readonly p2HpTrail = this.el('p2-hp-trail')
+  private readonly p1Frame = this.p1Hp.parentElement!
+  private readonly p2Frame = this.p2Hp.parentElement!
   private readonly p1Name = this.el('p1-name')
   private readonly p2Name = this.el('p2-name')
   private readonly p1Pips = this.el('p1-pips')
@@ -23,6 +27,7 @@ export class Hud {
   private readonly p2SuperReady = this.el('p2-super-ready')
   private readonly p1Combo = this.el('p1-combo')
   private readonly p2Combo = this.el('p2-combo')
+  private readonly popups = this.el('combat-popups')
   private readonly timer = this.el('timer')
   private readonly roundLabel = this.el('round-label')
   private readonly banner = this.el('banner')
@@ -53,6 +58,31 @@ export class Hud {
     }
   }
 
+  private spawnPopup(side: 'p1' | 'p2', text: string, kind: 'dmg' | 'heavy' | 'super' | 'guard'): void {
+    const node = document.createElement('div')
+    node.className = `popup-tag popup-${side} popup-${kind}`
+    node.textContent = text
+    this.popups.appendChild(node)
+    // Trim excess popups during rapid combos.
+    while (this.popups.children.length > 6) {
+      this.popups.removeChild(this.popups.firstChild!)
+    }
+    window.setTimeout(() => node.remove(), 680)
+  }
+
+  handleEvents(events: CombatEvent[]): void {
+    for (const ev of events) {
+      if (ev.type === 'hit') {
+        if (ev.defender === 'p1') this.p1ShakeTimer = 0.16
+        else this.p2ShakeTimer = 0.16
+        const label = ev.isSuper ? `SUPER! -${ev.damage}` : ev.isHeavy ? `CRIT -${ev.damage}` : `-${ev.damage}`
+        this.spawnPopup(ev.defender, label, ev.isSuper ? 'super' : ev.isHeavy ? 'heavy' : 'dmg')
+      } else if (ev.type === 'block') {
+        this.spawnPopup(ev.defender, ev.chipDamage > 0 ? `GUARD -${ev.chipDamage}` : 'GUARD!', 'guard')
+      }
+    }
+  }
+
   private renderPips(el: HTMLElement, wins: number, total: number, isP1: boolean): void {
     const key = `${wins}/${total}`
     if (el.dataset.key === key) return
@@ -73,11 +103,10 @@ export class Hud {
     this.pauseOverlay.classList.toggle('hidden', !snap.paused)
     this.settlementOverlay.classList.toggle('hidden', !inSettlement)
 
-    // Fighters header.
     this.p1Name.textContent = `${snap.p1.codename} · ${snap.p1.name.toUpperCase()}`
     this.p2Name.textContent = `${snap.p2.name.toUpperCase()} · ${snap.p2.codename}`
 
-    // Health bars + smooth delayed damage trail.
+    // HP bars + trailing damage bar + hit shake pulse.
     const p1Pct = Math.max(0, Math.min(100, (snap.p1.hp / snap.p1.maxHp) * 100))
     const p2Pct = Math.max(0, Math.min(100, (snap.p2.hp / snap.p2.maxHp) * 100))
     this.p1Trail = p1Pct < this.p1Trail ? Math.max(p1Pct, this.p1Trail - dt * 36) : p1Pct
@@ -87,11 +116,14 @@ export class Hud {
     this.p1HpTrail.style.width = `${this.p1Trail.toFixed(1)}%`
     this.p2HpTrail.style.width = `${this.p2Trail.toFixed(1)}%`
 
-    // BO3 round win pips.
+    if (this.p1ShakeTimer > 0) this.p1ShakeTimer = Math.max(0, this.p1ShakeTimer - dt)
+    if (this.p2ShakeTimer > 0) this.p2ShakeTimer = Math.max(0, this.p2ShakeTimer - dt)
+    this.p1Frame.classList.toggle('is-hit', this.p1ShakeTimer > 0)
+    this.p2Frame.classList.toggle('is-hit', this.p2ShakeTimer > 0)
+
     this.renderPips(this.p1Pips, snap.p1Wins, snap.roundsToWin, true)
     this.renderPips(this.p2Pips, snap.p2Wins, snap.roundsToWin, false)
 
-    // Super meters.
     const m1 = Math.round(snap.p1.superMeter)
     const m2 = Math.round(snap.p2.superMeter)
     this.p1Super.style.width = `${m1}%`
@@ -101,11 +133,9 @@ export class Hud {
     this.p1SuperReady.classList.toggle('hidden', m1 < 100)
     this.p2SuperReady.classList.toggle('hidden', m2 < 100)
 
-    // Center timer & round label.
     this.timer.textContent = String(Math.ceil(snap.timerSeconds)).padStart(2, '0')
     this.roundLabel.textContent = `ROUND ${snap.round}`
 
-    // Combo callouts.
     if (snap.p1.comboCount >= 2) {
       this.p1Combo.classList.remove('hidden')
       this.p1Combo.innerHTML = `<strong>${snap.p1.comboCount}</strong><span>HIT COMBO · ${snap.p1.comboDamage} DMG</span>`
@@ -119,7 +149,6 @@ export class Hud {
       this.p2Combo.classList.add('hidden')
     }
 
-    // Center dynamic phase banner.
     let bannerText = ''
     let bannerClass = ''
     if (snap.superFlashFrames > 0) {
@@ -147,7 +176,6 @@ export class Hud {
       }
     }
 
-    // Settlement details.
     if (inSettlement) {
       const p1Won = snap.winnerSlot === 'p1'
       this.winnerTitle.textContent = snap.winnerSlot === 'draw'

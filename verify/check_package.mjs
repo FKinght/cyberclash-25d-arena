@@ -38,12 +38,17 @@ for (const dir of ['starter', 'reference']) {
   assert.equal(json(`${dir}/package.json`).dependencies.three, '0.188.0')
 }
 assert.ok(readdirSync(join(root, 'reference/src/game')).length >= 6)
-console.log('[PASS] A01 required files, both projects and byte-identical shared assets')
+const sfxDir = join(root, 'reference/public/sfx')
+const sfxFiles = readdirSync(sfxDir).filter(f => f.endsWith('.ogg'))
+assert.equal(sfxFiles.length, 26, `Expected 26 CC0 .ogg SFX files in reference/public/sfx, got ${sfxFiles.length}`)
+for (const f of sfxFiles) assert.ok(bytes(`reference/public/sfx/${f}`).length > 0, `Empty SFX file: ${f}`)
+console.log('[PASS] A01 required files, both projects, 26 CC0 SFX and byte-identical shared assets')
 
 const licenses = read('LICENSES.md')
 assert.ok(licenses.includes(read('LICENSE').trim()), 'LICENSES.md must include full LICENSE text')
 const sources = read('RIGHTS_AND_PROVENANCE.md')
-for (const word of ['AI', '训练', '评测', '改写', '加工', 'MIT']) assert.ok(sources.includes(word), `Missing keyword: ${word}`)
+for (const word of ['AI', '训练', '评测', '改写', '加工', 'MIT', 'CC0', 'kenney.nl']) assert.ok(sources.includes(word), `Missing keyword in RIGHTS_AND_PROVENANCE.md: ${word}`)
+for (const word of ['CC0', 'kenney.nl']) assert.ok(licenses.includes(word), `Missing keyword in LICENSES.md: ${word}`)
 const expected = new Map()
 for (const dir of ['starter', 'reference', 'verify']) {
   const lock = json(`${dir}/package-lock.json`)
@@ -137,7 +142,7 @@ const files = existsSync(join(root, '.git'))
   : walk()
 for (const name of files) {
   assert.ok(!name.split('/').some(part => ignored.has(part) || /^\.env/.test(part)), `Forbidden file tracked: ${name}`)
-  if (name.endsWith('.png')) continue
+  if (/\.(png|ogg)$/i.test(name)) continue
   const src = read(name)
   assert.doesNotMatch(
     src,

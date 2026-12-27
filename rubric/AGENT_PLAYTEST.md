@@ -27,15 +27,15 @@ npm --prefix reference run preview
 | 必杀超载 | 能量满 `100%`（提示 `MAX [U]`）时按 `U` 或 `Space` | `OVERDRIVE!` 闪屏特写、垂直能量光柱、冲击波、高额伤害与击飞 |
 | 暂停与 BO3 结算 | 按 `Esc` 等待 1–2 秒再继续；打满 2 局胜利后按 `Enter` | 暂停完全冻结倒计时与坐标；结算页显示分回合记录；重开清零比分 |
 
-## 3. Web Audio 听检清单（有声环境）
+## 3. CC0 真实录播音效听检清单（有声环境）
 
-- `swing`：轻/重/下段/必杀不同频段粉红噪声挥风声 + 液压伺服低音。
-- `hit`：厚实低频打击体 + 干脆装甲破裂声 + 随连击递增的金属泛音。
-- `block`：清脆能量护盾金属碰撞声。
-- `dash` / `jump`：气动喷射推力短促爆发。
-- `super_activate`：超载合成和弦上涌 + 重低音下潜。
-- `round_start` / `fight`：干净赛博合成钟音。
-- `ko` / `match_over`：电影感重击轰鸣与胜/负结尾和弦。
+全部 26 个 `.ogg` 采样来自 Kenney.nl（CC0 1.0），随 `dist/sfx/` 本地离线加载并经立体声声像、±6% 随机变调、连击升调与动态压缩器混音：
+- `swing`：`laserSmall_000/002`（轻/下段破风）、`laserLarge_000/002`（重/必杀斩风）。
+- `hit`：轻击 `impactPunch_medium` + `impactMetal_light`；重击叠 `impactPunch_heavy` + `impactMetal_heavy` + `lowFrequency_explosion`；必杀叠 `explosionCrunch` + `glitch_001`。
+- `block`：`impactPlate_medium/heavy` + `forceField_000` 能量盾震荡。
+- `dash` / `jump`：`thrusterFire_000`（精确裁切 `0.24 s` 快速淡出）；落地播放 `footstep_concrete_000`。
+- `super_activate`：`forceField_003` + `lowFrequency_explosion_000` + `glitch_001`。
+- `round_start` / `fight` / `ko` / `match_over` / 选人：`bong_001`、`confirmation_001/002`、`select_002`。
 - 按 `M` 后平滑静音无爆音。
 
 ## 4. 负向基线对比

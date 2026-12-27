@@ -36,12 +36,22 @@ function saveStats(stats: { matches: number; p1Wins: number; bestCombo: number }
 
 const sessionStats = loadStats()
 const match = new Match(config, frames, { p1Id: 'vanguard', p2Id: 'striker', aiForP2: true, seed: 15212 })
-const view = new View(document.getElementById('arena') as HTMLCanvasElement, config, match.snapshot())
+const view = new View(document.getElementById('arena') as HTMLCanvasElement, config, frames, match.snapshot())
 const hud = new Hud()
-const sound = new Sound()
+const sound = new Sound(config.arenaHalfWidth)
 
 const down = new Set<string>()
-const pressedBuffer = new Set<string>()
+// 6-frame (~100ms) input buffer so rapid combo presses during hitstop or move recovery are never swallowed!
+type BufferedAction = 'dash' | 'light' | 'heavy' | 'low' | 'special'
+const BUFFER_FRAMES = 6
+const inputBuffer: Record<BufferedAction, number> = {
+  dash: 0,
+  light: 0,
+  heavy: 0,
+  low: 0,
+  special: 0,
+}
+
 const controlCodes = new Set([
   'KeyA', 'KeyD', 'KeyW', 'KeyS', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
   'ShiftLeft', 'ShiftRight', 'KeyJ', 'KeyK', 'KeyL', 'KeyU', 'KeyZ', 'KeyX', 'KeyC',
@@ -52,6 +62,14 @@ let lastTime = performance.now()
 let accumulator = 0
 let recordedMatchOver = false
 
+function clearBuffer(): void {
+  inputBuffer.dash = 0
+  inputBuffer.light = 0
+  inputBuffer.heavy = 0
+  inputBuffer.low = 0
+  inputBuffer.special = 0
+}
+
 function syncPrefs(): void {
   hud.updatePreferences(sound.muted, view.high, view.hitboxesVisible)
   hud.updateSelection(match.p1Id, match.p2Id)
@@ -59,19 +77,20 @@ function syncPrefs(): void {
 
 function startDuel(): void {
   sound.unlock()
+  sound.playSelect()
   recordedMatchOver = false
   match.startMatch({ p1Id: match.p1Id, p2Id: match.p2Id, aiForP2: true })
   accumulator = 0
   lastTime = performance.now()
   down.clear()
-  pressedBuffer.clear()
+  clearBuffer()
   syncPrefs()
 }
 
 function togglePause(): void {
   match.togglePause()
   down.clear()
-  pressedBuffer.clear()
+  clearBuffer()
   accumulator = 0
   lastTime = performance.now()
 }
@@ -104,8 +123,12 @@ function bindButton(id: string, fn: () => void): void {
 bindButton('start', startDuel)
 bindButton('again', startDuel)
 bindButton('restart-pause', startDuel)
-bindButton('resume', togglePause)
+bindButton('resume', () => {
+  sound.playSelect()
+  togglePause()
+})
 bindButton('back-menu', () => {
+  sound.playSelect()
   match.returnToMenu()
   recordedMatchOver = false
   syncPrefs()
@@ -116,10 +139,12 @@ bindButton('hitbox-badge', toggleHitboxes)
 
 for (const id of ['vanguard', 'striker'] as FighterId[]) {
   bindButton(`select-p1-${id}`, () => {
+    sound.playSelect()
     match.selectCharacters(id, match.p2Id)
     syncPrefs()
   })
   bindButton(`select-p2-${id}`, () => {
+    sound.playSelect()
     match.selectCharacters(match.p1Id, id)
     syncPrefs()
   })
@@ -131,8 +156,14 @@ window.addEventListener('keydown', e => {
   if (e.target instanceof HTMLButtonElement && (e.code === 'Enter' || e.code === 'Space')) return
   e.preventDefault()
   if (e.repeat) return
+  sound.unlock()
   down.add(e.code)
-  pressedBuffer.add(e.code)
+
+  if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') inputBuffer.dash = BUFFER_FRAMES
+  if (e.code === 'KeyJ' || e.code === 'KeyZ') inputBuffer.light = BUFFER_FRAMES
+  if (e.code === 'KeyK' || e.code === 'KeyX') inputBuffer.heavy = BUFFER_FRAMES
+  if (e.code === 'KeyL' || e.code === 'KeyC') inputBuffer.low = BUFFER_FRAMES
+  if (e.code === 'KeyU' || e.code === 'Space') inputBuffer.special = BUFFER_FRAMES
 
   if (e.code === 'Enter' && (match.phase === 'menu' || match.phase === 'match_over')) {
     startDuel()
@@ -149,22 +180,47 @@ window.addEventListener('keydown', e => {
 window.addEventListener('keyup', e => down.delete(e.code))
 window.addEventListener('blur', () => {
   down.clear()
-  pressedBuffer.clear()
+  clearBuffer()
   if (match.phase === 'fighting') match.setPaused(true)
 })
 
 function readInput(): InputState {
   const held = (a: string, b: string) => down.has(a) || down.has(b)
-  const tap = (a: string, b: string) => pressedBuffer.has(a) || pressedBuffer.has(b)
   return {
     moveX: Number(held('KeyD', 'ArrowRight')) - Number(held('KeyA', 'ArrowLeft')),
     up: held('KeyW', 'ArrowUp'),
     down: held('KeyS', 'ArrowDown'),
-    dash: tap('ShiftLeft', 'ShiftRight'),
-    light: tap('KeyJ', 'KeyZ') || held('KeyJ', 'KeyZ'),
-    heavy: tap('KeyK', 'KeyX') || held('KeyK', 'KeyX'),
-    low: tap('KeyL', 'KeyC') || held('KeyL', 'KeyC'),
-    special: tap('KeyU', 'Space') || held('KeyU', 'Space'),
+    dash: inputBuffer.dash > 0,
+    light: inputBuffer.light > 0 || held('KeyJ', 'KeyZ'),
+    heavy: inputBuffer.heavy > 0 || held('KeyK', 'KeyX'),
+    low: inputBuffer.low > 0 || held('KeyL', 'KeyC'),
+    special: inputBuffer.special > 0 || held('KeyU', 'Space'),
+  }
+}
+
+function tickBufferAfterStep(prevState: string, prevMoveId: string | null, nextState: string, nextMoveId: string | null, frozen: boolean): void {
+  // Consume the buffered trigger once a new action or cancel genuinely launches.
+  if (nextState === 'attack' && (prevState !== 'attack' || prevMoveId !== nextMoveId) && nextMoveId) {
+    if (nextMoveId === 'light') inputBuffer.light = 0
+    if (nextMoveId === 'heavy') inputBuffer.heavy = 0
+    if (nextMoveId === 'low') inputBuffer.low = 0
+    if (nextMoveId === 'special') inputBuffer.special = 0
+    if (nextMoveId === 'overhead') {
+      inputBuffer.light = 0
+      inputBuffer.heavy = 0
+      inputBuffer.low = 0
+    }
+  }
+  if ((nextState === 'dash_f' || nextState === 'dash_b') && prevState !== nextState) {
+    inputBuffer.dash = 0
+  }
+  // Keep buffer alive during hitstop & super flash freezes!
+  if (!frozen && !match.paused) {
+    if (inputBuffer.dash > 0) inputBuffer.dash -= 1
+    if (inputBuffer.light > 0) inputBuffer.light -= 1
+    if (inputBuffer.heavy > 0) inputBuffer.heavy -= 1
+    if (inputBuffer.low > 0) inputBuffer.low -= 1
+    if (inputBuffer.special > 0) inputBuffer.special -= 1
   }
 }
 
@@ -191,14 +247,20 @@ function loop(now: number): void {
   accumulator += dt
 
   while (accumulator >= DT) {
+    const prevState = match.p1.state
+    const prevMoveId = match.p1.moveId
+    const wasFrozen = match.hitstopFrames > 0 || match.superFlashFrames > 0
     const input = readInput()
     match.step(input)
-    pressedBuffer.clear()
+    tickBufferAfterStep(prevState, prevMoveId, match.p1.state, match.p1.moveId, wasFrozen)
     const events = match.consumeEvents()
     if (events.length > 0) {
       view.handleEvents(events)
+      hud.handleEvents(events)
       sound.handleEvents(events)
     }
+    const landings = view.detectLandings(match.snapshot())
+    for (const l of landings) sound.playLand(l.x)
     accumulator -= DT
   }
 

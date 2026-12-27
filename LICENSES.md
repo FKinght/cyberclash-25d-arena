@@ -56,6 +56,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~
 
+## 离线开源音效采样 · Kenney.nl (CC0 1.0 Universal)
+
+`reference/public/sfx/` 包含 26 个精选真实录播 `.ogg` 音效，均采自 **Kenney (`https://kenney.nl`)** 官方免费开源音效包，授权协议为 **Creative Commons Zero v1.0 Universal (CC0 1.0, Public Domain)**：`https://creativecommons.org/publicdomain/zero/1.0/`。无署名限制，允许用于商业分发、修改混音及 AI 模型训练、评测与改写加工。
+
+- **Impact Sounds (1.0)** (`https://kenney.nl/assets/impact-sounds`, CC0 1.0)：`impactPunch_medium_000.ogg`、`impactPunch_medium_001.ogg`、`impactPunch_heavy_000.ogg`、`impactPunch_heavy_002.ogg`、`impactMetal_light_000.ogg`、`impactMetal_light_002.ogg`、`impactMetal_heavy_000.ogg`、`impactMetal_heavy_002.ogg`、`impactPlate_medium_000.ogg`、`impactPlate_heavy_001.ogg`、`footstep_concrete_000.ogg`
+- **Sci-Fi Sounds** (`https://kenney.nl/assets/sci-fi-sounds`, CC0 1.0)：`laserSmall_000.ogg`、`laserSmall_002.ogg`、`laserLarge_000.ogg`、`laserLarge_002.ogg`、`thrusterFire_000.ogg`、`forceField_000.ogg`、`forceField_003.ogg`、`explosionCrunch_000.ogg`、`explosionCrunch_002.ogg`、`lowFrequency_explosion_000.ogg`
+- **Interface Sounds** (`https://kenney.nl/assets/interface-sounds`, CC0 1.0)：`bong_001.ogg`、`confirmation_001.ogg`、`confirmation_002.ogg`、`select_002.ogg`、`glitch_001.ogg`
+
 ## 锁定的直接及传递依赖
 
 | 包名 | 版本 | SPDX | 使用目录 | 来源 |

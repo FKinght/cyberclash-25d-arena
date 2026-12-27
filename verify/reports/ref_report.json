@@ -1,7 +1,7 @@
 {
   "target": "reference",
   "status": "PASS",
-  "started": "2026-12-27T13:46:04.042Z",
+  "started": "2026-12-27T14:24:53.490Z",
   "node": "v24.22.1",
   "flags": [
     "--use-gl=angle",
@@ -48,10 +48,10 @@
       "name": "nonblack high-entropy 3D menu frame and unique DOM ids",
       "status": "PASS",
       "data": {
-        "mean": 76.39666666666666,
-        "variance": 3739.7491833333333,
-        "entropy": 7.235860569595187,
-        "nonblack": 0.9048611111111111
+        "mean": 70.06534722222223,
+        "variance": 2578.6137158516576,
+        "entropy": 7.154566731108636,
+        "nonblack": 0.9429861111111111
       }
     },
     {
@@ -79,7 +79,7 @@
       "status": "PASS",
       "data": {
         "dx": 1.025,
-        "motion": 0.6995
+        "motion": 0.6774
       }
     },
     {
@@ -227,7 +227,7 @@
           2,
           2
         ],
-        "dx": 2.095,
+        "dx": 1.68,
         "audio": "silent"
       }
     },
@@ -261,34 +261,34 @@
       "file": "screenshots/01_menu_select.png",
       "width": 1600,
       "height": 900,
-      "bytes": 810126,
-      "sha256": "5b013bd443ce0b3f261c6fee63bd197598aae34155e6b92e9b88d5056c9dc774"
+      "bytes": 909431,
+      "sha256": "d06dc3949682c02f6b6a9782ff74228476d30d5d89366563cb613faeeca2911c"
     },
     {
       "file": "screenshots/02_combat_clash.png",
       "width": 1600,
       "height": 900,
-      "bytes": 721108,
-      "sha256": "523dfbaf0daff008a51cd723f6de25657a9fede29b4141d9efe0afd570dcd975"
+      "bytes": 859228,
+      "sha256": "b130c14a4d52116e034002cd062faf597989e5ef1f6e9980fcd9d8f9bff6e31b"
     },
     {
       "file": "screenshots/03_super_hitbox.png",
       "width": 1600,
       "height": 900,
-      "bytes": 646020,
-      "sha256": "45d42a821ff86e476043d565b4bfbfdc3577fe7323e557fa86d10c6b4d723aff"
+      "bytes": 851150,
+      "sha256": "ebfc94d0107089fff1624f4d7732413aef3dc38b45fb1b419e35fd2735d08718"
     },
     {
       "file": "screenshots/04_match_settlement.png",
       "width": 1600,
       "height": 900,
-      "bytes": 468278,
-      "sha256": "47a66d334ff684d538f93c47997daba378f71593455682ddefef4ac32681604e"
+      "bytes": 515316,
+      "sha256": "726750799a58a3ea3f8cf35a970be3bb21abc2ac29178cd307c4c4e38238f2f6"
     }
   ],
   "consoleErrors": [],
   "pageErrors": [],
   "externalRequests": [],
   "browser": "Chrome 159.0.8154.113",
-  "finished": "2026-12-27T13:47:59.610Z"
+  "finished": "2026-12-27T14:28:59.732Z"
 }
