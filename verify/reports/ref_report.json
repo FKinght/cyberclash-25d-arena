@@ -1,7 +1,7 @@
 {
   "target": "reference",
   "status": "PASS",
-  "started": "2026-12-27T14:53:36.008Z",
+  "started": "2026-12-27T14:58:52.290Z",
   "node": "v24.22.1",
   "flags": [
     "--use-gl=angle",
@@ -48,9 +48,9 @@
       "name": "nonblack high-entropy 3D menu frame and unique DOM ids",
       "status": "PASS",
       "data": {
-        "mean": 74.48118055555555,
-        "variance": 3186.174229161844,
-        "entropy": 7.352570172482043,
+        "mean": 71.57104166666667,
+        "variance": 3081.764953081597,
+        "entropy": 7.310146568405538,
         "nonblack": 0.9217361111111111
       }
     },
@@ -79,7 +79,7 @@
       "status": "PASS",
       "data": {
         "dx": 1.025,
-        "motion": 0.7209
+        "motion": 0.724
       }
     },
     {
@@ -150,10 +150,10 @@
       "name": "BO3 match completes to match_over settlement overlay",
       "status": "PASS",
       "data": {
-        "p1Wins": 0,
+        "p1Wins": 1,
         "p2Wins": 2,
         "winner": "p2",
-        "rounds": 2
+        "rounds": 3
       }
     },
     {
@@ -227,7 +227,7 @@
           2,
           2
         ],
-        "dx": 1.75,
+        "dx": 0.84,
         "audio": "silent"
       }
     },
@@ -261,34 +261,34 @@
       "file": "screenshots/01_menu_select.png",
       "width": 1600,
       "height": 900,
-      "bytes": 1014349,
-      "sha256": "80204adf1b19144854e7c518a216c6a8b6f0c11724efb685a7bce78ea3135a0c"
+      "bytes": 1020120,
+      "sha256": "d7f35d24b74a2054f2e886ae85b1c69fa8e6a31da738f57222a2c6f9bf4e5841"
     },
     {
       "file": "screenshots/02_combat_clash.png",
       "width": 1600,
       "height": 900,
-      "bytes": 984482,
-      "sha256": "4c926a09b796588ac534756526c8e0441eeca25f4f5071662193b3886fdba4b9"
+      "bytes": 971683,
+      "sha256": "47857302f5c6baa28307c99e74ac53d224b70097e751c7590b960344b1e0cb6f"
     },
     {
       "file": "screenshots/03_super_hitbox.png",
       "width": 1600,
       "height": 900,
-      "bytes": 983841,
-      "sha256": "c5bbbf5ba985d89c109f26bda095a5d06024a726b5afabf59f2a5157bce2f09a"
+      "bytes": 991362,
+      "sha256": "9f1288cf3923c20538aa84d7a411fd04be1bfbdbab85c9bd33a2178aa2a6fadf"
     },
     {
       "file": "screenshots/04_match_settlement.png",
       "width": 1600,
       "height": 900,
-      "bytes": 604340,
-      "sha256": "65ac0c749378f6814f1d4ef280cdfff5207f9e083e885be3f3b6ec816982263b"
+      "bytes": 608180,
+      "sha256": "eb58c33c10a8f5b94457005dde21446b3aa2142b554e754f8ccc8be59cbf5bf4"
     }
   ],
   "consoleErrors": [],
   "pageErrors": [],
   "externalRequests": [],
   "browser": "Chrome 159.0.8154.113",
-  "finished": "2026-12-27T14:54:41.696Z"
+  "finished": "2026-12-27T15:03:48.865Z"
 }

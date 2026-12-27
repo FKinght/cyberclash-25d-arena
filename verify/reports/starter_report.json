@@ -1,7 +1,7 @@
 {
   "target": "starter",
   "status": "FAIL",
-  "started": "2026-12-27T14:37:18.229Z",
+  "started": "2026-12-27T15:03:49.138Z",
   "node": "v24.22.1",
   "flags": [
     "--use-gl=angle",
@@ -60,5 +60,5 @@
   "externalRequests": [],
   "browser": "Chrome 159.0.8154.113",
   "error": "E01 read-only getState() and interactive menu",
-  "finished": "2026-12-27T14:37:20.077Z"
+  "finished": "2026-12-27T15:03:50.706Z"
 }
