@@ -1,7 +1,7 @@
 {
   "target": "reference",
   "status": "PASS",
-  "started": "2026-12-27T13:42:10.362Z",
+  "started": "2026-12-27T13:46:04.042Z",
   "node": "v24.22.1",
   "flags": [
     "--use-gl=angle",
@@ -227,7 +227,7 @@
           2,
           2
         ],
-        "dx": 2.151,
+        "dx": 2.095,
         "audio": "silent"
       }
     },
@@ -268,27 +268,27 @@
       "file": "screenshots/02_combat_clash.png",
       "width": 1600,
       "height": 900,
-      "bytes": 721109,
-      "sha256": "64008e731eaad11f5bc84aae3cc6dbdd8fac06e1154335b807bea9716974db6a"
+      "bytes": 721108,
+      "sha256": "523dfbaf0daff008a51cd723f6de25657a9fede29b4141d9efe0afd570dcd975"
     },
     {
       "file": "screenshots/03_super_hitbox.png",
       "width": 1600,
       "height": 900,
-      "bytes": 646116,
-      "sha256": "64b12f6ac3d9bc2a0261a17a2b5f7f011ebaf67ba21bb7e7354cf27ffb532282"
+      "bytes": 646020,
+      "sha256": "45d42a821ff86e476043d565b4bfbfdc3577fe7323e557fa86d10c6b4d723aff"
     },
     {
       "file": "screenshots/04_match_settlement.png",
       "width": 1600,
       "height": 900,
-      "bytes": 488501,
-      "sha256": "b138eb93c2e0d10901e90a252346a449524746fe22e30f003dd91cf4dcd3a1e9"
+      "bytes": 468278,
+      "sha256": "47a66d334ff684d538f93c47997daba378f71593455682ddefef4ac32681604e"
     }
   ],
   "consoleErrors": [],
   "pageErrors": [],
   "externalRequests": [],
   "browser": "Chrome 159.0.8154.113",
-  "finished": "2026-12-27T13:44:14.206Z"
+  "finished": "2026-12-27T13:47:59.610Z"
 }
