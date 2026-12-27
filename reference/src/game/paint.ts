@@ -382,3 +382,160 @@ export function createGlowTexture(colorHex = '#ffffff'): THREE.CanvasTexture {
   tex.colorSpace = THREE.SRGBColorSpace
   return tex
 }
+
+export function createDeckRoughnessTexture(): THREE.CanvasTexture {
+  const c = document.createElement('canvas')
+  c.width = 1024
+  c.height = 512
+  const g = c.getContext('2d')!
+  // Base satin dark metallic panels (subtle neon reflections without harsh center glare).
+  g.fillStyle = '#4e4e4e'
+  g.fillRect(0, 0, 1024, 512)
+  // Alternating satin panels for subtle visual depth.
+  for (let i = 0; i < 16; i++) {
+    g.fillStyle = i % 2 === 0 ? '#464646' : '#5c5c5c'
+    g.fillRect(i * 64 + 2, 34, 60, 444)
+    // Matte panel seams.
+    g.fillStyle = '#b4b4b4'
+    g.fillRect(i * 64, 0, 2, 512)
+  }
+  // Matte hazard stripe edges.
+  g.fillStyle = '#b8b8b8'
+  g.fillRect(0, 0, 1024, 34)
+  g.fillRect(0, 478, 1024, 34)
+  const tex = new THREE.CanvasTexture(c)
+  tex.anisotropy = 4
+  return tex
+}
+
+export function createHexShieldTexture(): THREE.CanvasTexture {
+  const c = document.createElement('canvas')
+  c.width = 256
+  c.height = 256
+  const g = c.getContext('2d')!
+  g.clearRect(0, 0, 256, 256)
+
+  // Soft translucent cyan energy core.
+  const core = g.createRadialGradient(128, 128, 12, 128, 128, 122)
+  core.addColorStop(0, 'rgba(130, 250, 255, 0.34)')
+  core.addColorStop(0.55, 'rgba(0, 229, 255, 0.22)')
+  core.addColorStop(0.88, 'rgba(0, 190, 255, 0.08)')
+  core.addColorStop(1, 'rgba(0, 190, 255, 0)')
+  g.fillStyle = core
+  g.fillRect(0, 0, 256, 256)
+
+  // Crisp glowing hexagonal honeycomb lattice masked smoothly inside radial boundary.
+  g.save()
+  g.beginPath()
+  g.arc(128, 128, 114, 0, Math.PI * 2)
+  g.clip()
+  g.strokeStyle = 'rgba(160, 255, 255, 0.85)'
+  g.lineWidth = 2.0
+  const r = 18
+  const dx = r * 1.5
+  const dy = r * Math.sqrt(3)
+  for (let row = -1; row < 12; row++) {
+    for (let col = -1; col < 14; col++) {
+      const cx = col * dx
+      const cy = row * dy + (col % 2 ? dy * 0.5 : 0)
+      g.beginPath()
+      for (let k = 0; k < 6; k++) {
+        const a = (Math.PI / 3) * k
+        const px = cx + Math.cos(a) * r
+        const py = cy + Math.sin(a) * r
+        if (k === 0) g.moveTo(px, py)
+        else g.lineTo(px, py)
+      }
+      g.closePath()
+      g.stroke()
+    }
+  }
+  g.restore()
+
+  // Bright crisp outer energy rim.
+  g.strokeStyle = 'rgba(195, 255, 255, 0.92)'
+  g.lineWidth = 4
+  g.beginPath()
+  g.arc(128, 128, 112, 0, Math.PI * 2)
+  g.stroke()
+
+  const tex = new THREE.CanvasTexture(c)
+  tex.colorSpace = THREE.SRGBColorSpace
+  return tex
+}
+
+export function createSlashTexture(): THREE.CanvasTexture {
+  const c = document.createElement('canvas')
+  c.width = 256
+  c.height = 128
+  const g = c.getContext('2d')!
+  g.clearRect(0, 0, 256, 128)
+
+  // Swept horizontal luminance taper (bright leading tip fading cleanly into feathered tail).
+  for (let x = 0; x < 256; x++) {
+    const u = x / 255
+    const alpha = Math.pow(u, 1.5) * Math.sin(Math.min(1, u * 1.05) * Math.PI * 0.5)
+    const widthScale = Math.pow(Math.sin(u * Math.PI * 0.92), 0.75)
+    const halfH = 6 + widthScale * 48
+    const cy = 64
+    const grad = g.createLinearGradient(0, cy - halfH, 0, cy + halfH)
+    grad.addColorStop(0, `rgba(255,255,255,0)`)
+    grad.addColorStop(0.55, `rgba(255,255,255,${(alpha * 0.35).toFixed(3)})`)
+    grad.addColorStop(0.84, `rgba(255,255,255,${(alpha * 0.95).toFixed(3)})`)
+    grad.addColorStop(1, `rgba(255,255,255,0)`)
+    g.fillStyle = grad
+    g.fillRect(x, cy - halfH, 1.5, halfH * 2)
+  }
+
+  const tex = new THREE.CanvasTexture(c)
+  tex.colorSpace = THREE.SRGBColorSpace
+  return tex
+}
+
+export function createCircuitRingTexture(): THREE.CanvasTexture {
+  const c = document.createElement('canvas')
+  c.width = 256
+  c.height = 256
+  const g = c.getContext('2d')!
+  g.clearRect(0, 0, 256, 256)
+  g.translate(128, 128)
+
+  g.strokeStyle = 'rgba(255,255,255,0.92)'
+  g.lineWidth = 4
+  g.beginPath()
+  g.arc(0, 0, 114, 0, Math.PI * 2)
+  g.stroke()
+
+  g.lineWidth = 2.5
+  g.setLineDash([16, 10])
+  g.beginPath()
+  g.arc(0, 0, 94, 0, Math.PI * 2)
+  g.stroke()
+  g.setLineDash([])
+
+  // Inner hexagon geometric cyber sigil.
+  g.lineWidth = 3
+  g.beginPath()
+  for (let i = 0; i < 6; i++) {
+    const a = (Math.PI / 3) * i
+    const px = Math.cos(a) * 80
+    const py = Math.sin(a) * 80
+    if (i === 0) g.moveTo(px, py)
+    else g.lineTo(px, py)
+  }
+  g.closePath()
+  g.stroke()
+
+  // Radial tick spokes.
+  for (let i = 0; i < 12; i++) {
+    const a = (Math.PI / 6) * i
+    g.beginPath()
+    g.moveTo(Math.cos(a) * 96, Math.sin(a) * 96)
+    g.lineTo(Math.cos(a) * 112, Math.sin(a) * 112)
+    g.stroke()
+  }
+
+  const tex = new THREE.CanvasTexture(c)
+  tex.colorSpace = THREE.SRGBColorSpace
+  return tex
+}

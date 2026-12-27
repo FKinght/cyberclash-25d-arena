@@ -1,7 +1,7 @@
 {
   "target": "reference",
   "status": "PASS",
-  "started": "2026-12-27T14:33:14.013Z",
+  "started": "2026-12-27T14:53:36.008Z",
   "node": "v24.22.1",
   "flags": [
     "--use-gl=angle",
@@ -48,10 +48,10 @@
       "name": "nonblack high-entropy 3D menu frame and unique DOM ids",
       "status": "PASS",
       "data": {
-        "mean": 70.06534722222223,
-        "variance": 2578.6137158516576,
-        "entropy": 7.154566731108636,
-        "nonblack": 0.9429861111111111
+        "mean": 74.48118055555555,
+        "variance": 3186.174229161844,
+        "entropy": 7.352570172482043,
+        "nonblack": 0.9217361111111111
       }
     },
     {
@@ -79,7 +79,7 @@
       "status": "PASS",
       "data": {
         "dx": 1.025,
-        "motion": 0.6774
+        "motion": 0.7209
       }
     },
     {
@@ -117,10 +117,10 @@
       "status": "PASS",
       "data": {
         "hurtbox": {
-          "minX": -3.344412747287803,
-          "maxX": -2.344412747287803,
-          "minY": 0.39,
-          "maxY": 2.23
+          "minX": -3.9074060985703056,
+          "maxX": -2.8274060985703056,
+          "minY": 0,
+          "maxY": 2.16
         }
       }
     },
@@ -129,10 +129,10 @@
       "name": "Super Overdrive activates at 100 meter with Hitbox overlay visible",
       "status": "PASS",
       "data": {
-        "supersBefore": 1,
-        "supersUsed": 2,
-        "p1Meter": 0,
-        "p2Meter": 11,
+        "supersBefore": 0,
+        "supersUsed": 1,
+        "p1Meter": 81,
+        "p2Meter": 0,
         "fallbackHitboxShot": true
       }
     },
@@ -141,8 +141,8 @@
       "name": "Esc pause freezes full match snapshot and resumes cleanly",
       "status": "PASS",
       "data": {
-        "timerPaused": 55.22,
-        "timerFrozen": 55.22
+        "timerPaused": 56.23,
+        "timerFrozen": 56.23
       }
     },
     {
@@ -150,10 +150,10 @@
       "name": "BO3 match completes to match_over settlement overlay",
       "status": "PASS",
       "data": {
-        "p1Wins": 1,
+        "p1Wins": 0,
         "p2Wins": 2,
         "winner": "p2",
-        "rounds": 3
+        "rounds": 2
       }
     },
     {
@@ -227,7 +227,7 @@
           2,
           2
         ],
-        "dx": 1.68,
+        "dx": 1.75,
         "audio": "silent"
       }
     },
@@ -261,34 +261,34 @@
       "file": "screenshots/01_menu_select.png",
       "width": 1600,
       "height": 900,
-      "bytes": 909431,
-      "sha256": "d06dc3949682c02f6b6a9782ff74228476d30d5d89366563cb613faeeca2911c"
+      "bytes": 1014349,
+      "sha256": "80204adf1b19144854e7c518a216c6a8b6f0c11724efb685a7bce78ea3135a0c"
     },
     {
       "file": "screenshots/02_combat_clash.png",
       "width": 1600,
       "height": 900,
-      "bytes": 859228,
-      "sha256": "b130c14a4d52116e034002cd062faf597989e5ef1f6e9980fcd9d8f9bff6e31b"
+      "bytes": 984482,
+      "sha256": "4c926a09b796588ac534756526c8e0441eeca25f4f5071662193b3886fdba4b9"
     },
     {
       "file": "screenshots/03_super_hitbox.png",
       "width": 1600,
       "height": 900,
-      "bytes": 851560,
-      "sha256": "0a6b2f62a243fb99ac5e23f9680d593a1d0f2b2591db389e799621a6d9718201"
+      "bytes": 983841,
+      "sha256": "c5bbbf5ba985d89c109f26bda095a5d06024a726b5afabf59f2a5157bce2f09a"
     },
     {
       "file": "screenshots/04_match_settlement.png",
       "width": 1600,
       "height": 900,
-      "bytes": 515312,
-      "sha256": "9ca5a65cdb97f6b3b2d2936780a552519206e7b7ec40815bf84481c78fa8bf6c"
+      "bytes": 604340,
+      "sha256": "65ac0c749378f6814f1d4ef280cdfff5207f9e083e885be3f3b6ec816982263b"
     }
   ],
   "consoleErrors": [],
   "pageErrors": [],
   "externalRequests": [],
   "browser": "Chrome 159.0.8154.113",
-  "finished": "2026-12-27T14:37:17.940Z"
+  "finished": "2026-12-27T14:54:41.696Z"
 }

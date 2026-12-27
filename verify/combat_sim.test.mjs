@@ -154,6 +154,15 @@ test('P06 standing guard blocks high/mid attacks with chip damage and blockstun'
   assert.equal(m.blocksLanded, 1)
   assert.equal(m.p2.hp, hpBefore - expectedChip)
   assert.equal(m.hitsLanded, 0)
+
+  // Dedicated guard key blocks high/mid attacks while planted firmly.
+  const mG = makeMatch()
+  startFighting(mG)
+  moveToDistance(mG, 1.45)
+  mG.step({ ...neutralInput(), heavy: true }, { ...neutralInput(), guard: true })
+  for (let i = 0; i < 25; i++) mG.step(neutralInput(), { ...neutralInput(), guard: true })
+  assert.equal(mG.blocksLanded, 1, 'dedicated guard key blocks heavy mid strike')
+  assert.equal(mG.hitsLanded, 0)
 })
 
 test('P07 low attack breaks standing guard and crouch guard blocks low attack', () => {
@@ -172,6 +181,25 @@ test('P07 low attack breaks standing guard and crouch guard blocks low attack', 
   for (let i = 0; i < 20; i++) m2.step(neutralInput(), { ...neutralInput(), moveX: 1, down: true })
   assert.equal(m2.blocksLanded, 1, 'crouch guard blocks low attack')
   assert.equal(m2.hitsLanded, 0)
+
+  // Mid-blockstun switch from standing guard to crouch guard blocks follow-up low cancel.
+  const m3 = makeMatch()
+  startFighting(m3)
+  moveToDistance(m3, 1.4)
+  m3.step({ ...neutralInput(), light: true }, { ...neutralInput(), guard: true })
+  let canceledLow = false
+  for (let i = 0; i < 35; i++) {
+    const p1In = m3.p1.moveHitRegistered && !canceledLow && m3.hitstopFrames === 0
+      ? ((canceledLow = true), { ...neutralInput(), low: true })
+      : neutralInput()
+    const p2In = m3.blocksLanded >= 1
+      ? { ...neutralInput(), guard: true, down: true }
+      : { ...neutralInput(), guard: true }
+    m3.step(p1In, p2In)
+  }
+  assert.ok(canceledLow, 'P1 canceled blocked light into low')
+  assert.equal(m3.blocksLanded, 2, 'switching stand->crouch mid-blockstun blocks follow-up low')
+  assert.equal(m3.hitsLanded, 0)
 })
 
 test('P08 aerial overhead breaks crouch guard and standing guard blocks overhead', () => {

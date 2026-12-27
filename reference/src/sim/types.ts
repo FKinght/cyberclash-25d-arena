@@ -121,6 +121,7 @@ export interface InputState {
   heavy: boolean
   low: boolean
   special: boolean
+  guard?: boolean
 }
 
 export type CombatEvent =

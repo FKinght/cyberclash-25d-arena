@@ -51,8 +51,10 @@ export class View {
   constructor(canvas: HTMLCanvasElement, config: ArenaConfig, frameData: FrameDataSpec, initial: MatchSnapshot) {
     this.frameData = frameData
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
+    this.renderer.shadowMap.enabled = true
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping
-    this.renderer.toneMappingExposure = 1.06
+    this.renderer.toneMappingExposure = 1.08
     this.renderer.outputColorSpace = THREE.SRGBColorSpace
     this.scene = new THREE.Scene()
     this.scene.environment = buildProceduralEnvMap(this.renderer)

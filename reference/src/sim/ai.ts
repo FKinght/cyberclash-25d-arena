@@ -96,18 +96,18 @@ export function decideAiInput(
     return input
   }
 
-  // Close-range offensive cadence & footsie pressure.
+  // Close-range offensive cadence & balanced footsie mixup (~48% light, ~32% heavy, ~20% low).
   if (dx <= 1.98) {
     const roll = rng.next()
-    if (roll < 0.048) {
+    if (roll < 0.056) {
       input.light = true
-    } else if (roll < 0.082) {
-      input.low = true
-    } else if (roll < 0.112) {
+    } else if (roll < 0.094) {
       input.heavy = true
-    } else if (roll < 0.18) {
+    } else if (roll < 0.118) {
+      input.low = true
+    } else if (roll < 0.185) {
       input.moveX = back
-    } else if (roll < 0.28) {
+    } else if (roll < 0.285) {
       input.moveX = forward
     } else if (roll < 0.34) {
       input.down = true

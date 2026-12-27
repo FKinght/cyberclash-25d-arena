@@ -55,7 +55,7 @@ const inputBuffer: Record<BufferedAction, number> = {
 const controlCodes = new Set([
   'KeyA', 'KeyD', 'KeyW', 'KeyS', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
   'ShiftLeft', 'ShiftRight', 'KeyJ', 'KeyK', 'KeyL', 'KeyU', 'KeyZ', 'KeyX', 'KeyC',
-  'Space', 'KeyH', 'KeyM', 'KeyQ', 'Escape', 'Enter',
+  'KeyI', 'KeyE', 'Space', 'KeyH', 'KeyM', 'KeyQ', 'Escape', 'Enter',
 ])
 
 let lastTime = performance.now()
@@ -195,6 +195,7 @@ function readInput(): InputState {
     heavy: inputBuffer.heavy > 0 || held('KeyK', 'KeyX'),
     low: inputBuffer.low > 0 || held('KeyL', 'KeyC'),
     special: inputBuffer.special > 0 || held('KeyU', 'Space'),
+    guard: held('KeyI', 'KeyE'),
   }
 }
 

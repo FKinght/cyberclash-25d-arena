@@ -138,7 +138,7 @@ export function computeGuardIntent(fighter: Fighter, input: InputState): GuardKi
     return 'none'
   }
   const holdingBack = fighter.facing === 1 ? input.moveX < -0.1 : input.moveX > 0.1
-  if (!holdingBack) return 'none'
+  if (!input.guard && !holdingBack) return 'none'
   return input.down ? 'crouch' : 'stand'
 }
 
@@ -150,6 +150,7 @@ export function updateFighterState(
   dt: number,
   events: CombatEvent[],
   attackerMeterGain: (gain: number) => void,
+  opponentThreatening = false,
 ): { startedSuper: boolean } {
   let startedSuper = false
   fighter.stateFrame += 1
@@ -168,7 +169,13 @@ export function updateFighterState(
     fighter.stunFrames -= 1
     fighter.vx *= fighter.y > 0.001 ? 0.96 : 0.82
     if (Math.abs(fighter.vx) < 0.04) fighter.vx = 0
-    fighter.guardKind = fighter.state === 'blockstun' ? fighter.guardKind : 'none'
+    if (fighter.state === 'blockstun') {
+      // Allow switching between stand and crouch guard seamlessly mid-blockstring.
+      const intent = computeGuardIntent(fighter, input)
+      if (intent !== 'none') fighter.guardKind = intent
+    } else {
+      fighter.guardKind = 'none'
+    }
     if (fighter.stunFrames <= 0 && fighter.y <= 0.001) {
       fighter.state = 'idle'
       fighter.stateFrame = 0
@@ -256,6 +263,11 @@ export function updateFighterState(
           ? 0
           : airDir * (airDir === fighter.facing ? spec.walkForwardSpeed : spec.walkBackwardSpeed)
         events.push({ type: 'jump', slot: fighter.slot, x: fighter.x, y: fighter.y })
+      } else if (input.guard) {
+        // Dedicated guard key plants feet firmly in braced stand or crouch shield stance.
+        fighter.state = input.down ? 'crouch' : 'idle'
+        fighter.vx = 0
+        fighter.guardKind = input.down ? 'crouch' : 'stand'
       } else if (input.down) {
         fighter.state = 'crouch'
         fighter.vx = 0
@@ -263,9 +275,16 @@ export function updateFighterState(
       } else if (Math.abs(input.moveX) > 0.1) {
         const dir = Math.sign(input.moveX)
         const forward = dir === fighter.facing
-        fighter.state = forward ? 'walk_f' : 'walk_b'
-        fighter.vx = dir * (forward ? spec.walkForwardSpeed : spec.walkBackwardSpeed)
-        fighter.guardKind = forward ? 'none' : 'stand'
+        if (!forward && opponentThreatening) {
+          // Proximity guard: brace behind shield instead of walking backward out of block.
+          fighter.state = 'idle'
+          fighter.vx = 0
+          fighter.guardKind = 'stand'
+        } else {
+          fighter.state = forward ? 'walk_f' : 'walk_b'
+          fighter.vx = dir * (forward ? spec.walkForwardSpeed : spec.walkBackwardSpeed)
+          fighter.guardKind = forward ? 'none' : 'stand'
+        }
       } else {
         fighter.state = 'idle'
         fighter.vx = 0
@@ -289,15 +308,17 @@ export function updateFighterState(
         fighter.state = input.down ? 'crouch' : 'idle'
         fighter.stateFrame = 0
         fighter.vx = 0
+        fighter.guardKind = computeGuardIntent(fighter, input)
       } else if (fighter.state === 'attack' && fighter.moveId === 'overhead') {
         // Landing cancels remaining aerial overhead recovery cleanly.
         fighter.moveId = null
         fighter.movePhase = 'none'
         fighter.moveFrame = 0
         fighter.moveHitRegistered = false
-        fighter.state = 'idle'
+        fighter.state = input.down ? 'crouch' : 'idle'
         fighter.stateFrame = 0
         fighter.vx = 0
+        fighter.guardKind = computeGuardIntent(fighter, input)
       }
     }
   }

@@ -25,6 +25,7 @@ export function neutralInput(): InputState {
     heavy: false,
     low: false,
     special: false,
+    guard: false,
   }
 }
 
@@ -233,6 +234,11 @@ export class Match {
     this.updateFacing(this.p1, this.p2)
     this.updateFacing(this.p2, this.p1)
 
+    // Compute proximity guard threat window so holding Back braces behind shield.
+    const distX = Math.abs(this.p2.x - this.p1.x)
+    const p1Threatened = this.p2.state === 'attack' && distX <= 3.3
+    const p2Threatened = this.p1.state === 'attack' && distX <= 3.3
+
     const p1Res = updateFighterState(
       this.p1,
       p1Spec,
@@ -241,6 +247,7 @@ export class Match {
       DT,
       this.events,
       gain => this.addMeter(this.p1, gain),
+      p1Threatened,
     )
     const p2Res = updateFighterState(
       this.p2,
@@ -250,6 +257,7 @@ export class Match {
       DT,
       this.events,
       gain => this.addMeter(this.p2, gain),
+      p2Threatened,
     )
 
     if (p1Res.startedSuper || p2Res.startedSuper) {
