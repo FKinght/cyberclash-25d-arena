@@ -1,0 +1,224 @@
+{
+  "title": "霓虹机甲决斗场（CyberClash 2.5D Arena）· 二元验收评分表",
+  "version": 1,
+  "maximum": 100,
+  "rule": "每项严格为二元是/否判断：全部判据成立得满分（4 分或 5 分），否则 0 分。完整验收目标为 24 项全是（100 分）。",
+  "items": [
+    {
+      "id": "B01",
+      "requirement": "R1",
+      "title": "共享参数一致与舞台边界",
+      "points": 4,
+      "criterion": "assets/、starter/assets/、reference/assets/ 下 arena-config.json 与 frame-data.json 字节完全一致，擂台边界严格为 ±7.2 m。",
+      "checks": ["A01", "P01"],
+      "method": "运行 check_package.mjs 与 P01 核对 JSON 校验。"
+    },
+    {
+      "id": "B02",
+      "requirement": "R1",
+      "title": "霓虹擂台程序化视觉达标",
+      "points": 4,
+      "criterion": "主菜单与战斗画面均呈现高对比黄昏天际线、甲板、能量边界墙与全息广告牌，灰度均值 >18、方差 >350、熵 >4.0、非黑占比 >70%。",
+      "checks": ["E02", "E16"],
+      "method": "核对 E02 像素统计并肉眼审查 01_menu_select.png。"
+    },
+    {
+      "id": "B03",
+      "requirement": "R2",
+      "title": "双机甲差异化数值",
+      "points": 4,
+      "criterion": "Vanguard 生命高于 Striker（1080 > 960），Striker 移速高于 Vanguard（5.6 > 4.2），两者均含 5 类招式与独立受击框。",
+      "checks": ["P01"],
+      "method": "核对 P01 与 frame-data.json。"
+    },
+    {
+      "id": "B04",
+      "requirement": "R2",
+      "title": "选人切换与多关节剪影",
+      "points": 4,
+      "criterion": "菜单支持实时切换 P1/P2 的 Vanguard/Striker 模型，双机甲轮廓与武器套件清晰区分。",
+      "checks": ["E03", "E16"],
+      "method": "检查 E03 及 01/02 截图中的机体造型。"
+    },
+    {
+      "id": "B05",
+      "requirement": "R3",
+      "title": "无 DOM 独立仿真构建",
+      "points": 5,
+      "criterion": "reference/src/sim/ 零 DOM/Three.js 依赖，tsconfig.sim.json 编译产出 dist-sim/ 并可直接被 Node 导入执行 60Hz 仿真。",
+      "checks": ["A01", "P01"],
+      "method": "检查 dist-sim/ 产物及 combat_sim.test.mjs。"
+    },
+    {
+      "id": "B06",
+      "requirement": "R3",
+      "title": "同输入确定性位级复现",
+      "points": 5,
+      "criterion": "两次独立运行相同初态、种子与 2400 帧输入序列，最终快照 deepStrictEqual 全等。",
+      "checks": ["P18"],
+      "method": "运行 P18 确定性重放测试。"
+    },
+    {
+      "id": "B07",
+      "requirement": "R4",
+      "title": "招式精确帧数推进",
+      "points": 4,
+      "criterion": "双机甲 light/heavy/low/special 的 startup/active/recovery 帧数与 frame-data.json 完全一致，结束后回归 idle。",
+      "checks": ["P02"],
+      "method": "运行 P02 逐帧相位计数验证。"
+    },
+    {
+      "id": "B08",
+      "requirement": "R4",
+      "title": "移动下蹲跳跃与冲刺",
+      "points": 4,
+      "criterion": "前走、下蹲压缩受击框、跳跃抛物线落地、冲刺位移及冷却均准确生效，浏览器键盘输入产生可见位移与画面变化。",
+      "checks": ["P03", "E05"],
+      "method": "核对 P03 与 E05 位移及运动像素占比。"
+    },
+    {
+      "id": "B09",
+      "requirement": "R5",
+      "title": "AABB 碰撞与挥空判定",
+      "points": 4,
+      "criterion": "距离超出时挥空零伤害；有效帧相交时精准扣除招式伤害，单次出招最多命中一次。",
+      "checks": ["P05", "E06"],
+      "method": "核对 P05 与 E06 实机击中反馈及 02_combat_clash.png。"
+    },
+    {
+      "id": "B10",
+      "requirement": "R5",
+      "title": "实时 3D 判定框开关",
+      "points": 4,
+      "criterion": "H 键可实时开关 3D Hurtbox（绿）/Hitbox（红）覆盖层，坐标与快照 AABB 矩形完全对应。",
+      "checks": ["E09", "E10"],
+      "method": "检查 E09 及 03_super_hitbox.png。"
+    },
+    {
+      "id": "B11",
+      "requirement": "R6",
+      "title": "站防格挡与削血硬直",
+      "points": 4,
+      "criterion": "站防成功格挡 high/mid 攻击并触发 blockstun 与精确 18% 削血；浏览器实战中后拉可防御 AI 攻击。",
+      "checks": ["P06", "E07"],
+      "method": "运行 P06 与 E07。"
+    },
+    {
+      "id": "B12",
+      "requirement": "R6",
+      "title": "高低段与空中中上段克制",
+      "points": 4,
+      "criterion": "下段攻击破站防、蹲防挡下段；空中攻击破蹲防、站防挡空中攻击。",
+      "checks": ["P07", "P08"],
+      "method": "运行 P07 与 P08 克制矩阵测试。"
+    },
+    {
+      "id": "B13",
+      "requirement": "R7",
+      "title": "命中顿帧冻结",
+      "points": 4,
+      "criterion": "重击命中触发 hitstopFrames，冻结期间回合倒计时与位移暂停，结束后平滑恢复。",
+      "checks": ["P09"],
+      "method": "运行 P09 顿帧测试。"
+    },
+    {
+      "id": "B14",
+      "requirement": "R7",
+      "title": "连招取消与伤害递减",
+      "points": 5,
+      "criterion": "light 可取消接 heavy，comboCount 递增至 2+ 并精确按 [1.0, 0.85, 0.72, 0.60, 0.50] 缩放伤害；实战 E2E 打出连击。",
+      "checks": ["P10", "E08"],
+      "method": "运行 P10 与 E08。"
+    },
+    {
+      "id": "B15",
+      "requirement": "R8",
+      "title": "能量钳位与门槛校验",
+      "points": 4,
+      "criterion": "必杀能量严格钳位 [0, 100]，能量 99 时禁止释放必杀技。",
+      "checks": ["P12"],
+      "method": "运行 P12。"
+    },
+    {
+      "id": "B16",
+      "requirement": "R8",
+      "title": "必杀超载闪屏与削血 KO",
+      "points": 4,
+      "criterion": "满 100 能量释放消耗全部能量、触发 superFlashFrames 与爆发特效，且防御下必杀削血可触发 K.O.。",
+      "checks": ["P13", "E10"],
+      "method": "运行 P13、E10 并查看 03_super_hitbox.png。"
+    },
+    {
+      "id": "B17",
+      "requirement": "R9",
+      "title": "墙体边界与越头转向",
+      "points": 4,
+      "criterion": "角色不可穿出 ±7.2 m 能量墙；越头跳过对手落地后双方自动翻转朝向。",
+      "checks": ["P04"],
+      "method": "运行 P04。"
+    },
+    {
+      "id": "B18",
+      "requirement": "R9",
+      "title": "墙角击退反弹",
+      "points": 4,
+      "criterion": "墙角命中时受击方不越墙，剩余击退动量反向推回攻击方。",
+      "checks": ["P11"],
+      "method": "运行 P11。"
+    },
+    {
+      "id": "B19",
+      "requirement": "R10",
+      "title": "开局锁定与超时判定",
+      "points": 4,
+      "criterion": "round_intro 期间锁定移动与攻击；回合时间归零时按剩余血量比例判胜。",
+      "checks": ["P14", "E04"],
+      "method": "运行 P14 与 E04。"
+    },
+    {
+      "id": "B20",
+      "requirement": "R10",
+      "title": "BO3 结算、重开与暂停冻结",
+      "points": 5,
+      "criterion": "先赢 2 局进入 match_over 结算页，Enter 重开清零比分；Esc 暂停完全冻结快照。",
+      "checks": ["P15", "P16", "E11", "E12", "E13"],
+      "method": "运行 P15/P16 与 E11/E12/E13 并查看 04_match_settlement.png。"
+    },
+    {
+      "id": "B21",
+      "requirement": "R11",
+      "title": "反应式 AI 对手",
+      "points": 4,
+      "criterion": "AI 能主动推进、近身出招、防御应对来袭并在满能量时释放必杀。",
+      "checks": ["P17"],
+      "method": "运行 P17。"
+    },
+    {
+      "id": "B22",
+      "requirement": "R11",
+      "title": "响应式 HUD 与音频存储降级",
+      "points": 4,
+      "criterion": "1024×768 窗口下血条/计时器/能量条无越界无重叠；禁用 AudioContext/localStorage 且 DPR=3 时仍正常运行。",
+      "checks": ["E14", "E15"],
+      "method": "运行 E14 与 E15。"
+    },
+    {
+      "id": "B23",
+      "requirement": "R12",
+      "title": "只读观测接口与基线区分",
+      "points": 4,
+      "criterion": "window.__FIGHTER_DEBUG__ 冻结只读；参考 E2E 18/18 PASS、零错误零外网请求；starter 精确在 E01 失败退出 1。",
+      "checks": ["A04", "E00", "E01", "E17"],
+      "method": "核对 ref_report.json 与 starter_report.json。"
+    },
+    {
+      "id": "B24",
+      "requirement": "R12",
+      "title": "追溯完整与版权隐私合规",
+      "points": 4,
+      "criterion": "12 项需求/24 条 Rubric/36 条测试 ID 完整映射；MIT 与全部 npm 包 SPDX 一致；明确 AI 训练/评测/改写授权；零凭证与本机用户路径泄漏。",
+      "checks": ["A02", "A03", "A05"],
+      "method": "运行 check_package.mjs 全部 5 项审计。"
+    }
+  ]
+}

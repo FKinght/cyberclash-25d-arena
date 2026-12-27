@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>霓虹机甲决斗场 · CyberClash 2.5D Arena</title>
+  </head>
+  <body>
+    <canvas id="arena"></canvas>
+    <div id="ui">
+      <!-- Battle HUD -->
+      <div id="battle-hud" class="hidden">
+        <div class="hud-top">
+          <div class="fighter-bar">
+            <div class="fighter-meta p1-meta">
+              <span id="p1-name">VG-01 · VANGUARD</span>
+              <div id="p1-pips" class="pips"></div>
+            </div>
+            <div class="hp-frame p1-frame">
+              <div id="p1-hp-trail" class="hp-trail"></div>
+              <div id="p1-hp" class="hp-fill p1-fill"></div>
+            </div>
+          </div>
+
+          <div class="timer-box">
+            <div id="round-label">ROUND 1</div>
+            <div id="timer">60</div>
+          </div>
+
+          <div class="fighter-bar">
+            <div class="fighter-meta p2-meta">
+              <span id="p2-name">STRIKER · ST-02</span>
+              <div id="p2-pips" class="pips"></div>
+            </div>
+            <div class="hp-frame p2-frame">
+              <div id="p2-hp-trail" class="hp-trail"></div>
+              <div id="p2-hp" class="hp-fill p2-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="p1-combo" class="combo p1-combo hidden"></div>
+        <div id="p2-combo" class="combo p2-combo hidden"></div>
+        <div id="banner" class="banner hidden"></div>
+
+        <div class="hud-bottom">
+          <div class="super-panel">
+            <div class="super-label">
+              <span>OVERDRIVE · <span id="p1-super-text">0%</span></span>
+              <span id="p1-super-ready" class="super-ready hidden">MAX [U]</span>
+            </div>
+            <div class="super-frame">
+              <div id="p1-super" class="super-fill p1-super-fill"></div>
+            </div>
+          </div>
+
+          <div class="bottom-center">
+            <div class="key-legend">
+              <b>A/D</b> 移动防御 · <b>W/S</b> 跳/蹲 · <b>Shift</b> 冲刺 · <b>J/K/L</b> 轻/重/下段 · <b>U</b> 必杀
+            </div>
+            <div class="utility-row">
+              <button id="hitbox-badge" class="chip-btn" type="button">判定框 OFF [H]</button>
+              <button id="sound-btn" class="chip-btn" type="button">音效 [M]</button>
+              <button id="quality-btn" class="chip-btn" type="button">高清 [Q]</button>
+            </div>
+          </div>
+
+          <div class="super-panel">
+            <div class="super-label p2-super-label">
+              <span><span id="p2-super-text">0%</span> · OVERDRIVE</span>
+              <span id="p2-super-ready" class="super-ready hidden">MAX</span>
+            </div>
+            <div class="super-frame p2-super-frame">
+              <div id="p2-super" class="super-fill p2-super-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu / Character Select Overlay -->
+      <div id="menu-overlay">
+        <div class="menu-header">
+          <div class="eyebrow">SECTOR B2 · 60HZ DETERMINISTIC ARENA</div>
+          <h1 class="menu-title">CYBERCLASH 2.5D</h1>
+          <p class="menu-sub">霓虹机甲决斗场 · 三局两胜 BO3</p>
+        </div>
+
+        <div class="menu-bottom">
+          <div class="select-group">
+            <div class="group-label p1-label">P1 机体选择（玩家）</div>
+            <div class="card-row">
+              <button id="select-p1-vanguard" class="mech-card p1-card is-selected" type="button">
+                <span class="code">VG-01 · 重装型</span>
+                <span class="mname">Vanguard</span>
+                <span class="mrole">HP 1080 · 打桩重击 / 护盾</span>
+              </button>
+              <button id="select-p1-striker" class="mech-card p1-card" type="button">
+                <span class="code">ST-02 · 疾风型</span>
+                <span class="mname">Striker</span>
+                <span class="mrole">HP 960 · 双刃高速 / 突进</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="start-col">
+            <button id="start" class="primary-btn" type="button">开始决斗 · ENTER</button>
+            <div class="menu-hint">Esc 暂停 · H 判定框 · M 静音 · Q 画质</div>
+          </div>
+
+          <div class="select-group">
+            <div class="group-label p2-label">P2 机体选择（AI 对手）</div>
+            <div class="card-row">
+              <button id="select-p2-vanguard" class="mech-card p2-card" type="button">
+                <span class="code">VG-01 · 重装型</span>
+                <span class="mname">Vanguard</span>
+                <span class="mrole">HP 1080 · 稳健压制 AI</span>
+              </button>
+              <button id="select-p2-striker" class="mech-card p2-card is-selected" type="button">
+                <span class="code">ST-02 · 疾风型</span>
+                <span class="mname">Striker</span>
+                <span class="mrole">HP 960 · 高速连击 AI</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pause-overlay" class="modal-overlay hidden">
+        <div class="modal-card">
+          <h2>战斗已暂停</h2>
+          <div class="pause-keys">
+            A/D 或 ←/→：移动与背向防御 · S/↓：下蹲与蹲防<br />
+            W/↑：跳跃空袭 · Shift：冲刺 · H：切换判定框<br />
+            J/Z 轻击 · K/X 重击 · L/C 下段 · U/Space 必杀
+          </div>
+          <div class="modal-actions">
+            <button id="resume" class="primary-btn" type="button">继续决斗</button>
+            <button id="restart-pause" class="secondary-btn" type="button">重新开始</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Match Settlement Overlay -->
+      <div id="settlement-overlay" class="modal-overlay hidden">
+        <div class="modal-card">
+          <h2 id="winner-title" class="winner-p1">P1 VANGUARD WINS!</h2>
+          <div id="final-score" class="final-score">2 — 0</div>
+          <div id="round-list" class="round-list"></div>
+          <div id="max-combo-stat" class="stats-line"></div>
+          <div class="modal-actions">
+            <button id="again" class="primary-btn" type="button">再来一局 · ENTER</button>
+            <button id="back-menu" class="secondary-btn" type="button">返回选人</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

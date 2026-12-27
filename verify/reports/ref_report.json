@@ -1,0 +1,294 @@
+{
+  "target": "reference",
+  "status": "PASS",
+  "started": "2026-12-27T13:42:10.362Z",
+  "node": "v24.22.1",
+  "flags": [
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-webgl",
+    "--enable-unsafe-swiftshader",
+    "--ignore-gpu-blocklist",
+    "--disable-background-timer-throttling"
+  ],
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "clock": "Playwright fixed clock + real-time fallback",
+  "assertions": [
+    {
+      "id": "E00",
+      "name": "WebGL2 canvas is mounted",
+      "status": "PASS",
+      "data": {
+        "webgl": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "width": 1600,
+        "height": 900,
+        "readOnly": true,
+        "menuPhase": true
+      }
+    },
+    {
+      "id": "E01",
+      "name": "read-only getState() and interactive menu",
+      "status": "PASS",
+      "data": {
+        "webgl": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "width": 1600,
+        "height": 900,
+        "readOnly": true,
+        "menuPhase": true
+      }
+    },
+    {
+      "id": "E02",
+      "name": "nonblack high-entropy 3D menu frame and unique DOM ids",
+      "status": "PASS",
+      "data": {
+        "mean": 76.39666666666666,
+        "variance": 3739.7491833333333,
+        "entropy": 7.235860569595187,
+        "nonblack": 0.9048611111111111
+      }
+    },
+    {
+      "id": "E03",
+      "name": "character select toggle, M mute/unmute, Q quality clamp",
+      "status": "PASS",
+      "data": {
+        "pixelRatio": 1,
+        "lowQRatio": 1
+      }
+    },
+    {
+      "id": "E04",
+      "name": "start enters round_intro (locked) then fighting",
+      "status": "PASS",
+      "data": {
+        "introPhase": "round_intro",
+        "fightPhase": "fighting",
+        "timer": 59.8
+      }
+    },
+    {
+      "id": "E05",
+      "name": "keyboard movement and dash move fighter with 3D motion",
+      "status": "PASS",
+      "data": {
+        "dx": 1.025,
+        "motion": 0.6995
+      }
+    },
+    {
+      "id": "E06",
+      "name": "keyboard attacks land on AI opponent and reduce HP",
+      "status": "PASS",
+      "data": {
+        "hits": 3,
+        "p2Hp": 885,
+        "p2MaxHp": 960
+      }
+    },
+    {
+      "id": "E07",
+      "name": "holding back defends against incoming AI strikes",
+      "status": "PASS",
+      "data": {
+        "blocksLanded": 1,
+        "p1Hp": 815
+      }
+    },
+    {
+      "id": "E08",
+      "name": "cancel-chain J->K achieves multi-hit combo",
+      "status": "PASS",
+      "data": {
+        "maxCombo": 2,
+        "p1MaxCombo": 1,
+        "p2MaxCombo": 2
+      }
+    },
+    {
+      "id": "E09",
+      "name": "H key toggles live 3D Hurtbox/Hitbox overlay",
+      "status": "PASS",
+      "data": {
+        "hurtbox": {
+          "minX": -3.344412747287803,
+          "maxX": -2.344412747287803,
+          "minY": 0.39,
+          "maxY": 2.23
+        }
+      }
+    },
+    {
+      "id": "E10",
+      "name": "Super Overdrive activates at 100 meter with Hitbox overlay visible",
+      "status": "PASS",
+      "data": {
+        "supersBefore": 1,
+        "supersUsed": 2,
+        "p1Meter": 0,
+        "p2Meter": 11,
+        "fallbackHitboxShot": true
+      }
+    },
+    {
+      "id": "E11",
+      "name": "Esc pause freezes full match snapshot and resumes cleanly",
+      "status": "PASS",
+      "data": {
+        "timerPaused": 55.22,
+        "timerFrozen": 55.22
+      }
+    },
+    {
+      "id": "E12",
+      "name": "BO3 match completes to match_over settlement overlay",
+      "status": "PASS",
+      "data": {
+        "p1Wins": 1,
+        "p2Wins": 2,
+        "winner": "p2",
+        "rounds": 3
+      }
+    },
+    {
+      "id": "E13",
+      "name": "Enter restarts clean BO3 rematch",
+      "status": "PASS",
+      "data": {
+        "phase": "round_intro",
+        "round": 1
+      }
+    },
+    {
+      "id": "E14",
+      "name": "1024x768 responsive HUD fits viewport without HP/timer overlap",
+      "status": "PASS",
+      "data": {
+        "inBounds": true,
+        "noOverlap": true,
+        "boxes": [
+          {
+            "id": "p1-hp",
+            "left": 24.750802993774414,
+            "right": 447.2492160797119,
+            "top": 44,
+            "bottom": 64
+          },
+          {
+            "id": "timer",
+            "left": 489.796875,
+            "right": 534.203125,
+            "top": 40,
+            "bottom": 77.796875
+          },
+          {
+            "id": "p2-hp",
+            "left": 576.7507934570312,
+            "right": 999.2492065429688,
+            "top": 44,
+            "bottom": 64
+          },
+          {
+            "id": "p1-super",
+            "left": 26.375402450561523,
+            "right": 29.62459945678711,
+            "top": 742,
+            "bottom": 752
+          },
+          {
+            "id": "p2-super",
+            "left": 994.3753662109375,
+            "right": 997.6246337890625,
+            "top": 742,
+            "bottom": 752
+          },
+          {
+            "id": "hitbox-badge",
+            "left": 384.328125,
+            "right": 489.65625,
+            "top": 728,
+            "bottom": 754
+          }
+        ]
+      }
+    },
+    {
+      "id": "E15",
+      "name": "wall-clock fallback with Audio/Storage denied and DPR 3 clamped <= 2",
+      "status": "PASS",
+      "data": {
+        "dpr": [
+          2,
+          2
+        ],
+        "dx": 2.151,
+        "audio": "silent"
+      }
+    },
+    {
+      "id": "E16",
+      "name": "four 1600x900 high-resolution PNG screenshots verified",
+      "status": "PASS",
+      "data": {
+        "count": 4,
+        "files": [
+          "screenshots/01_menu_select.png",
+          "screenshots/02_combat_clash.png",
+          "screenshots/03_super_hitbox.png",
+          "screenshots/04_match_settlement.png"
+        ]
+      }
+    },
+    {
+      "id": "E17",
+      "name": "zero console.error, pageerror and external requests",
+      "status": "PASS",
+      "data": {
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "external": 0
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01_menu_select.png",
+      "width": 1600,
+      "height": 900,
+      "bytes": 810126,
+      "sha256": "5b013bd443ce0b3f261c6fee63bd197598aae34155e6b92e9b88d5056c9dc774"
+    },
+    {
+      "file": "screenshots/02_combat_clash.png",
+      "width": 1600,
+      "height": 900,
+      "bytes": 721109,
+      "sha256": "64008e731eaad11f5bc84aae3cc6dbdd8fac06e1154335b807bea9716974db6a"
+    },
+    {
+      "file": "screenshots/03_super_hitbox.png",
+      "width": 1600,
+      "height": 900,
+      "bytes": 646116,
+      "sha256": "64b12f6ac3d9bc2a0261a17a2b5f7f011ebaf67ba21bb7e7354cf27ffb532282"
+    },
+    {
+      "file": "screenshots/04_match_settlement.png",
+      "width": 1600,
+      "height": 900,
+      "bytes": 488501,
+      "sha256": "b138eb93c2e0d10901e90a252346a449524746fe22e30f003dd91cf4dcd3a1e9"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "externalRequests": [],
+  "browser": "Chrome 159.0.8154.113",
+  "finished": "2026-12-27T13:44:14.206Z"
+}

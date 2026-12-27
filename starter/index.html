@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberClash 2.5D — Starter Skeleton</title>
+    <style>
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #101428; font-family: system-ui, sans-serif; color: #dbe7ff; }
+      #arena { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+      #ui { position: fixed; top: 18px; left: 24px; z-index: 5; pointer-events: none; }
+      .badge { background: rgba(16, 22, 48, 0.85); border: 1px solid #4466aa; padding: 8px 14px; border-radius: 8px; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <canvas id="arena"></canvas>
+    <div id="ui">
+      <div class="badge">CyberClash 2.5D — Starter Skeleton (TODO R1–R12: Implement combat simulation, AI, HUD & debug API)</div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

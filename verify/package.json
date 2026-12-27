@@ -1,0 +1,19 @@
+{
+  "name": "cyberclash-25d-verify",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "test": "node --test combat_sim.test.mjs",
+    "e2e": "node run_e2e.mjs --target ../reference --out reports/ref_report.json",
+    "baseline": "node run_e2e.mjs --target ../starter --out reports/starter_report.json",
+    "check": "node check_package.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}
