@@ -44,7 +44,7 @@ Windows 10 Pro 10.0.19045 x64
 
 ~~~text
 $ git rev-parse HEAD
-baa62d800ffe60d1a9ebb365dc34e28a6f58a03e
+d75ea8ed0b281e9c6df019140970e86ace6af970
 ~~~
 
 退出码 `0`，预期 `0`。
@@ -63,7 +63,7 @@ $ git status --porcelain
 ~~~text
 $ npm ci --no-audit
 
-added 23 packages in 3s
+added 23 packages in 2s
 
 5 packages are looking for funding
   run `npm fund` for details
@@ -89,12 +89,12 @@ transforming...
 rendering chunks...
 computing gzip size...
 [2mdist/[22m[32mTHIRD_PARTY.md               [39m[1m[2m  1.19 kB[22m[1m[22m
-[2mdist/[22m[32mindex.html                   [39m[1m[2m  6.95 kB[22m[1m[22m[2m │ gzip:  1.98 kB[22m
-[2mdist/[22m[35massets/index-Cb4wN543.css    [39m[1m[2m  8.37 kB[22m[1m[22m[2m │ gzip:  2.50 kB[22m
-[2mdist/[22m[36massets/index-C8Jr_Ivp.js     [39m[1m[2m 65.12 kB[22m[1m[22m[2m │ gzip: 20.62 kB[22m
-[2mdist/[22m[36massets/geometry-7eKPJB0V.js  [39m[1m[2m183.72 kB[22m[1m[22m[2m │ gzip: 48.33 kB[22m
-[2mdist/[22m[36massets/renderer-B4oUM_zz.js  [39m[1m[2m366.56 kB[22m[1m[22m[2m │ gzip: 89.12 kB[22m
-[32m✓ built in 828ms[39m
+[2mdist/[22m[32mindex.html                   [39m[1m[2m  7.01 kB[22m[1m[22m[2m │ gzip:  1.99 kB[22m
+[2mdist/[22m[35massets/index-CoCKUfFm.css    [39m[1m[2m  9.61 kB[22m[1m[22m[2m │ gzip:  2.84 kB[22m
+[2mdist/[22m[36massets/index-Mw8-ERDB.js     [39m[1m[2m 79.32 kB[22m[1m[22m[2m │ gzip: 23.91 kB[22m
+[2mdist/[22m[36massets/geometry-BJJ4IdPD.js  [39m[1m[2m204.17 kB[22m[1m[22m[2m │ gzip: 55.93 kB[22m
+[2mdist/[22m[36massets/renderer-BbnWmuGM.js  [39m[1m[2m366.57 kB[22m[1m[22m[2m │ gzip: 89.13 kB[22m
+[32m✓ built in 779ms[39m
 ~~~
 
 退出码 `0`，预期 `0`。
@@ -104,7 +104,7 @@ computing gzip size...
 ~~~text
 $ npm ci --no-audit
 
-added 23 packages in 3s
+added 23 packages in 2s
 
 5 packages are looking for funding
   run `npm fund` for details
@@ -137,7 +137,7 @@ computing gzip size...
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 708ms[39m
+[32m✓ built in 748ms[39m
 ~~~
 
 退出码 `0`，预期 `0`。
@@ -147,7 +147,7 @@ computing gzip size...
 ~~~text
 $ npm ci --no-audit
 
-added 2 packages in 596ms
+added 2 packages in 489ms
 ~~~
 
 退出码 `0`，预期 `0`。
@@ -156,24 +156,24 @@ added 2 packages in 596ms
 
 ~~~text
 $ node --test combat_sim.test.mjs
-✔ P01 shared arena-config and frame-data schema integrity (1.3589ms)
-✔ P02 exact startup/active/recovery frame counts for all moves (2.1947ms)
-✔ P03 walk, crouch hurtbox compression, jump arc, dash burst and cooldown (0.7282ms)
-✔ P04 arena wall clamping, pushbox separation, and jump-over auto-facing swap (0.915ms)
-✔ P05 AABB hitbox/hurtbox collision hits on active frame and whiffs out of range (0.9777ms)
-✔ P06 standing guard blocks high/mid attacks with chip damage and blockstun (0.2571ms)
-✔ P07 low attack breaks standing guard and crouch guard blocks low attack (0.3345ms)
-✔ P08 aerial overhead breaks crouch guard and standing guard blocks overhead (1.6116ms)
-✔ P09 hitstop freezes round timer and fighter positions cleanly (0.2375ms)
-✔ P10 cancel-chain combo increments count and applies exact damage scaling (0.6753ms)
-✔ P11 corner pushback transfers recoil to attacker without wall clipping (0.4467ms)
-✔ P12 super meter clamps to [0, 100] and blocks special below 100 (0.1914ms)
-✔ P13 super overdrive spends 100 meter, triggers superFlash, and can chip-KO (0.3106ms)
-✔ P14 round intro locks inputs and round timeout picks higher HP ratio winner (3.3794ms)
-✔ P15 BO3 match completes at 2 wins and restarts cleanly (0.317ms)
-✔ P16 pause freezes all match and fighter state while ignoring inputs (0.2351ms)
-✔ P17 reactive AI approaches, attacks, guards, and fires super at 100 meter (1.0154ms)
-✔ P18 bit-exact determinism across two independent full match replays (2.6652ms)
+✔ P01 shared arena-config and frame-data schema integrity (1.2311ms)
+✔ P02 exact startup/active/recovery frame counts for all moves (2.3209ms)
+✔ P03 walk, crouch hurtbox compression, jump arc, dash burst and cooldown (0.6545ms)
+✔ P04 arena wall clamping, pushbox separation, and jump-over auto-facing swap (0.8022ms)
+✔ P05 AABB hitbox/hurtbox collision hits on active frame and whiffs out of range (0.69ms)
+✔ P06 standing guard blocks high/mid attacks with chip damage and blockstun (0.2551ms)
+✔ P07 low attack breaks standing guard and crouch guard blocks low attack (0.3191ms)
+✔ P08 aerial overhead breaks crouch guard and standing guard blocks overhead (1.6075ms)
+✔ P09 hitstop freezes round timer and fighter positions cleanly (0.2778ms)
+✔ P10 cancel-chain combo increments count and applies exact damage scaling (0.3871ms)
+✔ P11 corner pushback transfers recoil to attacker without wall clipping (0.4854ms)
+✔ P12 super meter clamps to [0, 100] and blocks special below 100 (0.1907ms)
+✔ P13 super overdrive spends 100 meter, triggers superFlash, and can chip-KO (0.2671ms)
+✔ P14 round intro locks inputs and round timeout picks higher HP ratio winner (3.189ms)
+✔ P15 BO3 match completes at 2 wins and restarts cleanly (0.4641ms)
+✔ P16 pause freezes all match and fighter state while ignoring inputs (0.2795ms)
+✔ P17 reactive AI approaches, attacks, guards, and fires super at 100 meter (0.9582ms)
+✔ P18 bit-exact determinism across two independent full match replays (2.6039ms)
 ℹ tests 18
 ℹ suites 0
 ℹ pass 18
@@ -181,7 +181,7 @@ $ node --test combat_sim.test.mjs
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 85.9673
+ℹ duration_ms 84.4447
 ~~~
 
 退出码 `0`，预期 `0`。
@@ -232,7 +232,7 @@ FAIL 2/3 checks passed, 0 screenshots, reports/starter_report.json
 
 ~~~text
 $ node check_package.mjs
-[PASS] A01 required files, both projects and byte-identical shared assets
+[PASS] A01 required files, both projects, 26 CC0 SFX and byte-identical shared assets
 [PASS] A02 MIT and 75 locked package versions with SPDX, source and integrity
 [PASS] A03 12 requirements, 24 binary items, 100 points and 36 executable IDs
 [PASS] A04 reference PASS (18/18), starter fails only E01, four 1600x900 PNG hashes match
